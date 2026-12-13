@@ -8,6 +8,8 @@ export function Sidebar() {
   );
   const createConversation = useChatStore((state) => state.createConversation);
   const selectConversation = useChatStore((state) => state.selectConversation);
+  const renameConversation = useChatStore((state) => state.renameConversation);
+  const deleteConversation = useChatStore((state) => state.deleteConversation);
 
   return (
     <nav
@@ -37,6 +39,8 @@ export function Sidebar() {
                 conversation={conversation}
                 isActive={conversation.id === activeConversationId}
                 onSelect={selectConversation}
+                onRename={renameConversation}
+                onDelete={deleteConversation}
               />
             ))}
           </ul>

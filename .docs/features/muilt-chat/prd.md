@@ -220,10 +220,10 @@ Regras de implementação:
 - [x] **T2.4** Estado vazio da lista no sidebar ("Nenhuma conversa").
 
 ### Fase 3 — Ações de conversa
-- [ ] **T3.1** Renomear inline no item (`Enter`/blur salva, `Esc` cancela, fallback para ID curto, limite 40).
-- [ ] **T3.2** Excluir via ícone de lixeira no item, sem confirmação; se for a ativa, definir `activeConversationId = null` mesmo com outras conversas na lista.
-- [ ] **T3.3** Garantir isolamento de históricos: `MessageList` recebe apenas `messages` da conversa ativa.
-- [ ] **T3.4** Auto-scroll continua disparando na troca de conversa e em novos envios.
+- [x] **T3.1** Renomear inline no item (`Enter`/blur salva, `Esc` cancela, fallback para ID curto, limite 40).
+- [x] **T3.2** Excluir via ícone de lixeira no item, sem confirmação; se for a ativa, definir `activeConversationId = null` mesmo com outras conversas na lista.
+- [x] **T3.3** Garantir isolamento de históricos: `MessageList` recebe apenas `messages` da conversa ativa.
+- [x] **T3.4** Auto-scroll continua disparando na troca de conversa e em novos envios.
 
 ### Fase 4 — Input desabilitado e empty states
 - [ ] **T4.1** Adicionar prop `disabled` ao `InputCard` e `SenderToggle`; aplicar `opacity-50` e desabilitar controles.

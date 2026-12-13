@@ -19,7 +19,7 @@
 | Item | Decisão |
 |------|---------|
 | Gerenciamento de estado | Zustand, store única em `src/stores/chatStore.ts` |
-| Conteúdo da store | `conversations` (histórico individual por conversa) + `activeConversationId` |
+| Conteúdo da store | `conversations` (histórico por conversa) + `activeConversationId` + `sender` (toggle global) |
 | Identificação no sidebar | **ID curto de 8 caracteres** derivado do UUID (ex.: `a3f9c21b`) |
 | Nome da conversa | Editável (renomear). Nome padrão = ID curto; se o nome for apagado, volta ao ID curto |
 | Ações disponíveis | Criar, selecionar, renomear **e excluir** conversas |
@@ -140,14 +140,14 @@ src/
     message.ts                 (Sender, Message — existente)
     conversation.ts            (Conversation)
   stores/
-    chatStore.ts               (Zustand: conversations + activeConversationId + ações)
+    chatStore.ts               (Zustand: conversations + activeConversationId + sender + ações)
   components/
     Sidebar.tsx                (desktop fixa / drawer mobile, botão nova conversa, lista)
     ConversationItem.tsx       (nome, seleção, renomear inline, excluir)
-    MessageList.tsx            (existente, sem mudanças de responsabilidade)
+    MessageList.tsx            (histórico com auto-scroll e folga inferior para o input)
     MessageBubble.tsx          (existente)
     EmptyState.tsx             (passa a receber a mensagem via prop)
-    InputCard.tsx              (ganha prop `disabled`; toggle permanece local)
+    InputCard.tsx              (ganha prop `disabled`; toggle usa a store)
     SenderToggle.tsx           (ganha suporte a `disabled`)
     SendButton.tsx             (existente)
 ```
@@ -242,30 +242,30 @@ Regras de implementação:
 - [x] **T5.3** Fechar ao clicar no backdrop, no `X` ou ao selecionar uma conversa.
 
 ### Fase 6 — Refinamento e quality gates
-- [ ] **T6.1** Revisar `z-index` do drawer × input fixo × backdrop.
-- [ ] **T6.2** Ajustar `padding` da área principal para o input fixo não cobrir a última mensagem.
-- [ ] **T6.3** Revisar acessibilidade: `aria-current`, `aria-label`s, foco visível, navegação por teclado no sidebar.
-- [ ] **T6.4** Rodar `npm run lint` e `npm run build` sem erros.
-- [ ] **T6.5** Revisão visual final contra o brain-dump.
+- [x] **T6.1** Revisar `z-index` do drawer × input fixo × backdrop.
+- [x] **T6.2** Ajustar `padding` da área principal para o input fixo não cobrir a última mensagem.
+- [x] **T6.3** Revisar acessibilidade: `aria-current`, `aria-label`s, foco visível, navegação por teclado no sidebar.
+- [x] **T6.4** Rodar `npm run lint` e `npm run build` sem erros.
+- [x] **T6.5** Revisão visual final contra o brain-dump.
 
 ---
 
 ## 9. Critérios de aceitação (Definition of Done)
 
-- [ ] Ao abrir o site, não há conversas, nenhuma está ativa, aparece "Crie ou selecione uma conversa" e o input está desabilitado (50% de opacidade).
-- [ ] "Nova conversa" cria uma conversa, exibe seu ID curto (8 caracteres) no sidebar e a ativa automaticamente.
-- [ ] A conversa ativa fica destacada; clicar em outra conversa troca o histórico exibido.
-- [ ] Cada conversa mantém seu próprio histórico, sem misturar mensagens.
-- [ ] Enviar mensagem adiciona ao histórico **da conversa ativa**, com autor e timestamp corretos.
-- [ ] O toggle Usuário/Robô mantém a seleção ao trocar de conversa.
-- [ ] Renomear uma conversa atualiza o nome no sidebar; nome vazio volta ao ID curto; `Esc` cancela.
-- [ ] Excluir uma conversa pelo ícone de lixeira a remove da lista, sem confirmação; excluir a ativa leva ao empty state global com input desabilitado, mesmo que restem outras conversas (nenhuma é ativada automaticamente).
-- [ ] Conversas aparecem da mais antiga (primeira criada) para a mais recente.
-- [ ] O histórico rola automaticamente para a última mensagem ao enviar e ao trocar de conversa.
-- [ ] No desktop, sidebar fixa à esquerda e chat centralizado em `max-w-2xl`.
-- [ ] No mobile, sidebar abre/fecha pelo hambúrguer e fecha ao selecionar uma conversa.
-- [ ] Não há persistência: recarregar a página zera conversas e estado ativo.
-- [ ] `npm run build` e `npm run lint` concluem sem erros.
+- [x] Ao abrir o site, não há conversas, nenhuma está ativa, aparece "Crie ou selecione uma conversa" e o input está desabilitado (50% de opacidade).
+- [x] "Nova conversa" cria uma conversa, exibe seu ID curto (8 caracteres) no sidebar e a ativa automaticamente.
+- [x] A conversa ativa fica destacada; clicar em outra conversa troca o histórico exibido.
+- [x] Cada conversa mantém seu próprio histórico, sem misturar mensagens.
+- [x] Enviar mensagem adiciona ao histórico **da conversa ativa**, com autor e timestamp corretos.
+- [x] O toggle Usuário/Robô mantém a seleção ao trocar de conversa.
+- [x] Renomear uma conversa atualiza o nome no sidebar; nome vazio volta ao ID curto; `Esc` cancela.
+- [x] Excluir uma conversa pelo ícone de lixeira a remove da lista, sem confirmação; excluir a ativa leva ao empty state global com input desabilitado, mesmo que restem outras conversas (nenhuma é ativada automaticamente).
+- [x] Conversas aparecem da mais antiga (primeira criada) para a mais recente.
+- [x] O histórico rola automaticamente para a última mensagem ao enviar e ao trocar de conversa.
+- [x] No desktop, sidebar fixa à esquerda e chat centralizado em `max-w-2xl`.
+- [x] No mobile, sidebar abre/fecha pelo hambúrguer e fecha ao selecionar uma conversa.
+- [x] Não há persistência: recarregar a página zera conversas e estado ativo.
+- [x] `npm run build` e `npm run lint` concluem sem erros.
 
 ---
 
@@ -291,5 +291,5 @@ Regras de implementação:
 4. **Renomear inline × seleção:** clicar no input de renomear não deve selecionar a conversa nem disparar ações duplicadas; tratar `stopPropagation` e estados de edição locais.
 5. **Nome vazio ou muito longo:** aplicar `trim`, limite de 40 caracteres e fallback para o ID curto.
 6. **Colisão de IDs curtos:** o ID curto é só visual; a chave e todas as operações usam o UUID completo.
-7. **Toggle global:** manter o `InputCard` montado entre conversas garante o comportamento sem colocar a seleção na store.
+7. **Toggle global:** a seleção Usuário/Robô fica centralizada na store (`sender`), garantindo o mesmo valor ao trocar de conversa.
 8. **Regressão do fluxo atual:** `MessageList`, `MessageBubble` e auto-scroll devem continuar funcionando igual, agora alimentados pela store em vez do estado local do `App`.

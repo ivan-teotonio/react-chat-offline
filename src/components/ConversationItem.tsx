@@ -66,7 +66,7 @@ export function ConversationItem({
   return (
     <li
       className={`group flex items-center gap-1 rounded-lg pr-1 transition-colors ${
-        isActive ? "bg-brown-50" : "hover:bg-gray-100"
+        isActive ? "bg-blue-50" : "hover:bg-gray-100"
       }`}
     >
       {isEditing ? (
@@ -79,7 +79,7 @@ export function ConversationItem({
           onChange={(event) => setDraftName(event.target.value)}
           onBlur={handleBlur}
           onKeyDown={handleKeyDown}
-          className="m-1 min-w-0 flex-1 rounded-md border border-blue-600 bg-white px-2 py-1 text-sm text-gray-900 focus:outline-none"
+          className="m-1 min-w-0 flex-1 rounded-md border border-blue-600 bg-white px-2 py-1 text-sm text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
         />
       ) : (
         <>
@@ -90,14 +90,14 @@ export function ConversationItem({
             aria-current={isActive ? "true" : undefined}
             className={`min-w-0 flex-1 truncate rounded-lg px-3 py-2 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 ${
               isActive
-                ? "font-medium text-gray-900"
+                ? "font-medium text-blue-700"
                 : "text-gray-600 hover:text-gray-900"
             }`}
           >
             {conversation.name}
           </button>
 
-          <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-focus-within:opacity-100 group-hover:opacity-100">
+          <div className="flex shrink-0 items-center gap-0.5 transition-opacity md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100">
             <button
               type="button"
               onClick={startEditing}

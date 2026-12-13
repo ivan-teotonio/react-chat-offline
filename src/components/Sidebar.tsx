@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useChatStore } from "../stores/chatStore";
 import { ConversationItem } from "./ConversationItem";
 
+// Camadas: conteúdo 0 < input 10 < hambúrguer 30 < backdrop 40 < drawer 50.
 export function Sidebar() {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -52,6 +53,7 @@ export function Sidebar() {
       {isOpen && (
         <button
           type="button"
+          tabIndex={-1}
           aria-label="Fechar conversas"
           onClick={() => setIsOpen(false)}
           className="fixed inset-0 z-40 bg-black/40 md:hidden"
@@ -61,9 +63,9 @@ export function Sidebar() {
       <nav
         id="conversation-sidebar"
         aria-label="Conversas"
-        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-gray-200 bg-white transition-transform duration-200 md:translate-x-0 ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-gray-200 bg-white transition-[transform,visibility] duration-200 ${
+          isOpen ? "visible translate-x-0" : "invisible -translate-x-full"
+        } md:visible md:translate-x-0`}
       >
         <div className="border-b border-gray-100 p-4">
           <div className="flex items-center justify-between gap-2">
@@ -93,6 +95,7 @@ export function Sidebar() {
           <button
             type="button"
             onClick={handleCreate}
+            aria-label="Criar nova conversa"
             className="mt-3 w-full rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
           >
             Nova conversa

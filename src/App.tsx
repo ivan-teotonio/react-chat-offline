@@ -21,7 +21,7 @@ export default function App() {
     <div className="min-h-screen bg-brown-50 md:pl-72">
       <Sidebar />
 
-      <main className="mx-auto max-w-2xl px-4 pt-16 pb-40 sm:pb-28 md:pt-8">
+      <main className="mx-auto max-w-2xl px-4 pt-16 pb-8 md:pt-8">
         {!hasActiveConversation ? (
           <EmptyState message="Crie ou selecione uma conversa" />
         ) : messages.length === 0 ? (

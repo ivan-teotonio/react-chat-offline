@@ -208,10 +208,10 @@ Regras de implementação:
 ## 8. Tarefas de implementação — ordem progressiva
 
 ### Fase 1 — Fundação (Zustand + tipos)
-- [ ] **T1.1** Instalar `zustand` (`npm install zustand`).
-- [ ] **T1.2** Criar `src/types/conversation.ts` com `Conversation`.
-- [ ] **T1.3** Criar `src/stores/chatStore.ts` com estado e as cinco ações (RF01).
-- [ ] **T1.4** Migrar `App.tsx` para consumir a store (remover `useState<Message[]>` e `addMessage` local), ainda sem sidebar.
+- [x] **T1.1** Instalar `zustand` (`npm install zustand`).
+- [x] **T1.2** Criar `src/types/conversation.ts` com `Conversation`.
+- [x] **T1.3** Criar `src/stores/chatStore.ts` com estado e as cinco ações (RF01).
+- [x] **T1.4** Migrar `App.tsx` para consumir a store (remover `useState<Message[]>` e `addMessage` local), ainda sem sidebar.
 
 ### Fase 2 — Sidebar (desktop)
 - [ ] **T2.1** Criar `Sidebar` com título, botão "Nova conversa" e lista ordenada (mais antiga no topo).

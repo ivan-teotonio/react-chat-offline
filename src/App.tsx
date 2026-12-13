@@ -1,22 +1,19 @@
-import { useState } from "react";
 import { EmptyState } from "./components/EmptyState";
 import { InputCard } from "./components/InputCard";
 import { MessageList } from "./components/MessageList";
-import type { Message, Sender } from "./types/message";
+import { useChatStore } from "./stores/chatStore";
 
 export default function App() {
-  const [messages, setMessages] = useState<Message[]>([]);
+  const conversations = useChatStore((state) => state.conversations);
+  const activeConversationId = useChatStore(
+    (state) => state.activeConversationId,
+  );
+  const addMessage = useChatStore((state) => state.addMessage);
 
-  function addMessage(text: string, sender: Sender) {
-    const newMessage: Message = {
-      id: crypto.randomUUID(),
-      text,
-      sender,
-      createdAt: new Date().toISOString(),
-    };
-
-    setMessages((current) => [...current, newMessage]);
-  }
+  const activeConversation = conversations.find(
+    (conversation) => conversation.id === activeConversationId,
+  );
+  const messages = activeConversation?.messages ?? [];
 
   return (
     <div className="min-h-screen bg-brown-50">

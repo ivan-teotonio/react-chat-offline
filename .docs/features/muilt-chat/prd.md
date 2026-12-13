@@ -214,10 +214,10 @@ Regras de implementação:
 - [x] **T1.4** Migrar `App.tsx` para consumir a store (remover `useState<Message[]>` e `addMessage` local), ainda sem sidebar.
 
 ### Fase 2 — Sidebar (desktop)
-- [ ] **T2.1** Criar `Sidebar` com título, botão "Nova conversa" e lista ordenada (mais antiga no topo).
-- [ ] **T2.2** Criar `ConversationItem` exibindo nome/ID curto, destaque de ativo e clique para selecionar.
-- [ ] **T2.3** Integrar layout desktop: sidebar fixa (`w-72`) + área principal deslocada e centralizada em `max-w-2xl`.
-- [ ] **T2.4** Estado vazio da lista no sidebar ("Nenhuma conversa").
+- [x] **T2.1** Criar `Sidebar` com título, botão "Nova conversa" e lista ordenada (mais antiga no topo).
+- [x] **T2.2** Criar `ConversationItem` exibindo nome/ID curto, destaque de ativo e clique para selecionar.
+- [x] **T2.3** Integrar layout desktop: sidebar fixa (`w-72`) + área principal deslocada e centralizada em `max-w-2xl`.
+- [x] **T2.4** Estado vazio da lista no sidebar ("Nenhuma conversa").
 
 ### Fase 3 — Ações de conversa
 - [ ] **T3.1** Renomear inline no item (`Enter`/blur salva, `Esc` cancela, fallback para ID curto, limite 40).

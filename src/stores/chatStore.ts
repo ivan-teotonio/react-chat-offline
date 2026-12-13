@@ -12,6 +12,7 @@ type ChatStore = {
   renameConversation: (id: string, name: string) => void;
   deleteConversation: (id: string) => void;
   addMessage: (text: string, sender: Sender) => void;
+  setSender: (sender: Sender) => void;
   toggleSender: () => void;
 };
 
@@ -100,6 +101,10 @@ export const useChatStore = create<ChatStore>((set, get) => ({
         ),
       };
     });
+  },
+
+  setSender: (sender) => {
+    set({ sender });
   },
 
   toggleSender: () => {

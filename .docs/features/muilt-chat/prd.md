@@ -76,7 +76,7 @@
 - Ao ativar/criar uma conversa, o input volta ao normal sem perder o texto eventualmente digitado? **Não se aplica:** como fica `disabled`, não há digitação; ao habilitar, o campo está vazio.
 
 ### RF05 — Toggle global
-- A seleção Usuário/Robô é local ao `InputCard`, que permanece montado durante a troca de conversas.
+- A seleção Usuário/Robô vive na store (`sender`), então é global entre conversas.
 - Trocar de conversa **não** reseta a seleção do toggle.
 - A atribuição do toggle é aplicada somente no momento do envio (`addMessage`).
 
@@ -181,17 +181,21 @@ import type { Sender } from "../types/message";
 type ChatStore = {
   conversations: Conversation[];
   activeConversationId: string | null;
+  sender: Sender;
 
   createConversation: () => void;
   selectConversation: (id: string) => void;
   renameConversation: (id: string, name: string) => void;
   deleteConversation: (id: string) => void;
   addMessage: (text: string, sender: Sender) => void;
+  setSender: (sender: Sender) => void;
+  toggleSender: () => void;
 };
 
 export const useChatStore = create<ChatStore>((set, get) => ({
   conversations: [],
   activeConversationId: null,
+  sender: "user",
   // implementação das ações...
 }));
 ```
@@ -226,11 +230,11 @@ Regras de implementação:
 - [x] **T3.4** Auto-scroll continua disparando na troca de conversa e em novos envios.
 
 ### Fase 4 — Input desabilitado e empty states
-- [ ] **T4.1** Adicionar prop `disabled` ao `InputCard` e `SenderToggle`; aplicar `opacity-50` e desabilitar controles.
-- [ ] **T4.2** Parametrizar `EmptyState` com a mensagem.
-- [ ] **T4.3** Sem conversa ativa: "Crie ou selecione uma conversa" acima do input desabilitado.
-- [ ] **T4.4** Conversa ativa vazia: "Nenhuma mensagem ainda"; com mensagens: histórico normal.
-- [ ] **T4.5** Conectar `addMessage(text, sender)` da store ao `InputCard`.
+- [x] **T4.1** Adicionar prop `disabled` ao `InputCard` e `SenderToggle`; aplicar `opacity-50` e desabilitar controles.
+- [x] **T4.2** Parametrizar `EmptyState` com a mensagem.
+- [x] **T4.3** Sem conversa ativa: "Crie ou selecione uma conversa" acima do input desabilitado.
+- [x] **T4.4** Conversa ativa vazia: "Nenhuma mensagem ainda"; com mensagens: histórico normal.
+- [x] **T4.5** Conectar `addMessage(text, sender)` da store ao `InputCard`.
 
 ### Fase 5 — Mobile (drawer)
 - [ ] **T5.1** Criar botão hambúrguer no canto superior esquerdo (apenas `< md`) com `aria-expanded`/`aria-controls`.

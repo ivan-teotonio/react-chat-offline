@@ -14,6 +14,7 @@ export default function App() {
   const activeConversation = conversations.find(
     (conversation) => conversation.id === activeConversationId,
   );
+  const hasActiveConversation = Boolean(activeConversation);
   const messages = activeConversation?.messages ?? [];
 
   return (
@@ -21,14 +22,16 @@ export default function App() {
       <Sidebar />
 
       <main className="mx-auto max-w-2xl px-4 pt-8 pb-40 sm:pb-28">
-        {messages.length === 0 ? (
-          <EmptyState />
+        {!hasActiveConversation ? (
+          <EmptyState message="Crie ou selecione uma conversa" />
+        ) : messages.length === 0 ? (
+          <EmptyState message="Nenhuma mensagem ainda" />
         ) : (
           <MessageList messages={messages} />
         )}
       </main>
 
-      <InputCard onSend={addMessage} />
+      <InputCard onSend={addMessage} disabled={!hasActiveConversation} />
     </div>
   );
 }

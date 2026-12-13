@@ -237,9 +237,9 @@ Regras de implementação:
 - [x] **T4.5** Conectar `addMessage(text, sender)` da store ao `InputCard`.
 
 ### Fase 5 — Mobile (drawer)
-- [ ] **T5.1** Criar botão hambúrguer no canto superior esquerdo (apenas `< md`) com `aria-expanded`/`aria-controls`.
-- [ ] **T5.2** Transformar o sidebar em drawer com backdrop, animação e `z-index` acima do conteúdo (inclusive acima do input fixo).
-- [ ] **T5.3** Fechar ao clicar no backdrop, no `X` ou ao selecionar uma conversa.
+- [x] **T5.1** Criar botão hambúrguer no canto superior esquerdo (apenas `< md`) com `aria-expanded`/`aria-controls`.
+- [x] **T5.2** Transformar o sidebar em drawer com backdrop, animação e `z-index` acima do conteúdo (inclusive acima do input fixo).
+- [x] **T5.3** Fechar ao clicar no backdrop, no `X` ou ao selecionar uma conversa.
 
 ### Fase 6 — Refinamento e quality gates
 - [ ] **T6.1** Revisar `z-index` do drawer × input fixo × backdrop.
